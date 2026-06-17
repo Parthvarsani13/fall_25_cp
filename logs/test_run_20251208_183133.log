@@ -1,0 +1,117 @@
+[STEP] Building project with make...
+g++ -O3 -std=gnu++20 -pthread -Wall -Wextra -Wpedantic -Iinc src/test_no_spurious.cpp -o cv_test
+
+[STEP] CLI sanity check: ./finalproject -h
+[OK] -h reported usage successfully.
+
+[STEP] Smoke tests (correctness, small iterations)
+      Threads: 1 2, Iters/thread: 1000
+
+[SMOKE] DS=SGLStack threads=1 iters=1000
+DS=SGLStack threads=1 iterations_per_thread=1000 total_ops=1000 time_sec=0.000900158 ops_per_sec=1.11092e+06
+
+[SMOKE] DS=SGLStack threads=2 iters=1000
+DS=SGLStack threads=2 iterations_per_thread=1000 total_ops=2000 time_sec=0.000478411 ops_per_sec=4.18051e+06
+
+[SMOKE] DS=SGLQueue threads=1 iters=1000
+DS=SGLQueue threads=1 iterations_per_thread=1000 total_ops=1000 time_sec=0.000320265 ops_per_sec=3.12241e+06
+
+[SMOKE] DS=SGLQueue threads=2 iters=1000
+DS=SGLQueue threads=2 iterations_per_thread=1000 total_ops=2000 time_sec=0.000371625 ops_per_sec=5.38177e+06
+
+[SMOKE] DS=Treiber threads=1 iters=1000
+DS=TreiberStack threads=1 iterations_per_thread=1000 total_ops=1000 time_sec=0.000378339 ops_per_sec=2.64313e+06
+
+[SMOKE] DS=Treiber threads=2 iters=1000
+DS=TreiberStack threads=2 iterations_per_thread=1000 total_ops=2000 time_sec=0.000591632 ops_per_sec=3.38048e+06
+
+[SMOKE] DS=MSQ threads=1 iters=1000
+DS=MSQueue threads=1 iterations_per_thread=1000 total_ops=1000 time_sec=0.000247258 ops_per_sec=4.04436e+06
+
+[SMOKE] DS=MSQ threads=2 iters=1000
+DS=MSQueue threads=2 iterations_per_thread=1000 total_ops=2000 time_sec=0.000995336 ops_per_sec=2.00937e+06
+
+[SMOKE] DS=FCStack threads=1 iters=1000
+DS=FlatCombiningStack threads=1 iterations_per_thread=1000 total_ops=1000 time_sec=0.000624366 ops_per_sec=1.60162e+06
+
+[SMOKE] DS=FCStack threads=2 iters=1000
+DS=FlatCombiningStack threads=2 iterations_per_thread=1000 total_ops=2000 time_sec=0.000917498 ops_per_sec=2.17984e+06
+
+[SMOKE] DS=FCQueue threads=1 iters=1000
+DS=FlatCombiningQueue threads=1 iterations_per_thread=1000 total_ops=1000 time_sec=0.000933167 ops_per_sec=1.07162e+06
+
+[SMOKE] DS=FCQueue threads=2 iters=1000
+DS=FlatCombiningQueue threads=2 iterations_per_thread=1000 total_ops=2000 time_sec=0.000991241 ops_per_sec=2.01767e+06
+
+[STEP] Smoke tests completed.
+
+[STEP] Benchmark tests (main results)
+      Threads: 1 2 4 8, Iters/thread: 100000
+
+=== Benchmark: DS=SGLStack ===
+[BENCH] DS=SGLStack threads=1 iters=100000
+DS=SGLStack threads=1 iterations_per_thread=100000 total_ops=100000 time_sec=0.00341567 ops_per_sec=2.92768e+07
+[BENCH] DS=SGLStack threads=2 iters=100000
+DS=SGLStack threads=2 iterations_per_thread=100000 total_ops=200000 time_sec=0.0130607 ops_per_sec=1.53131e+07
+[BENCH] DS=SGLStack threads=4 iters=100000
+DS=SGLStack threads=4 iterations_per_thread=100000 total_ops=400000 time_sec=0.045076 ops_per_sec=8.87391e+06
+[BENCH] DS=SGLStack threads=8 iters=100000
+DS=SGLStack threads=8 iterations_per_thread=100000 total_ops=800000 time_sec=0.109972 ops_per_sec=7.27455e+06
+
+=== Benchmark: DS=SGLQueue ===
+[BENCH] DS=SGLQueue threads=1 iters=100000
+DS=SGLQueue threads=1 iterations_per_thread=100000 total_ops=100000 time_sec=0.0038743 ops_per_sec=2.58111e+07
+[BENCH] DS=SGLQueue threads=2 iters=100000
+DS=SGLQueue threads=2 iterations_per_thread=100000 total_ops=200000 time_sec=0.0192822 ops_per_sec=1.03723e+07
+[BENCH] DS=SGLQueue threads=4 iters=100000
+DS=SGLQueue threads=4 iterations_per_thread=100000 total_ops=400000 time_sec=0.0447388 ops_per_sec=8.94079e+06
+[BENCH] DS=SGLQueue threads=8 iters=100000
+DS=SGLQueue threads=8 iterations_per_thread=100000 total_ops=800000 time_sec=0.1109 ops_per_sec=7.21367e+06
+
+=== Benchmark: DS=Treiber ===
+[BENCH] DS=Treiber threads=1 iters=100000
+DS=TreiberStack threads=1 iterations_per_thread=100000 total_ops=100000 time_sec=0.00326844 ops_per_sec=3.05957e+07
+[BENCH] DS=Treiber threads=2 iters=100000
+DS=TreiberStack threads=2 iterations_per_thread=100000 total_ops=200000 time_sec=0.0111282 ops_per_sec=1.79723e+07
+[BENCH] DS=Treiber threads=4 iters=100000
+DS=TreiberStack threads=4 iterations_per_thread=100000 total_ops=400000 time_sec=0.0347477 ops_per_sec=1.15115e+07
+[BENCH] DS=Treiber threads=8 iters=100000
+DS=TreiberStack threads=8 iterations_per_thread=100000 total_ops=800000 time_sec=0.0823657 ops_per_sec=9.71278e+06
+
+=== Benchmark: DS=MSQ ===
+[BENCH] DS=MSQ threads=1 iters=100000
+DS=MSQueue threads=1 iterations_per_thread=100000 total_ops=100000 time_sec=0.00337972 ops_per_sec=2.95883e+07
+[BENCH] DS=MSQ threads=2 iters=100000
+DS=MSQueue threads=2 iterations_per_thread=100000 total_ops=200000 time_sec=0.0118997 ops_per_sec=1.68072e+07
+[BENCH] DS=MSQ threads=4 iters=100000
+DS=MSQueue threads=4 iterations_per_thread=100000 total_ops=400000 time_sec=0.0454638 ops_per_sec=8.7982e+06
+[BENCH] DS=MSQ threads=8 iters=100000
+DS=MSQueue threads=8 iterations_per_thread=100000 total_ops=800000 time_sec=0.0910535 ops_per_sec=8.78605e+06
+
+=== Benchmark: DS=FCStack ===
+[BENCH] DS=FCStack threads=1 iters=100000
+DS=FlatCombiningStack threads=1 iterations_per_thread=100000 total_ops=100000 time_sec=0.0414907 ops_per_sec=2.41018e+06
+[BENCH] DS=FCStack threads=2 iters=100000
+DS=FlatCombiningStack threads=2 iterations_per_thread=100000 total_ops=200000 time_sec=0.065176 ops_per_sec=3.06862e+06
+[BENCH] DS=FCStack threads=4 iters=100000
+DS=FlatCombiningStack threads=4 iterations_per_thread=100000 total_ops=400000 time_sec=0.102715 ops_per_sec=3.89428e+06
+[BENCH] DS=FCStack threads=8 iters=100000
+DS=FlatCombiningStack threads=8 iterations_per_thread=100000 total_ops=800000 time_sec=0.187306 ops_per_sec=4.27108e+06
+
+=== Benchmark: DS=FCQueue ===
+[BENCH] DS=FCQueue threads=1 iters=100000
+DS=FlatCombiningQueue threads=1 iterations_per_thread=100000 total_ops=100000 time_sec=0.0428118 ops_per_sec=2.33581e+06
+[BENCH] DS=FCQueue threads=2 iters=100000
+DS=FlatCombiningQueue threads=2 iterations_per_thread=100000 total_ops=200000 time_sec=0.0523269 ops_per_sec=3.82212e+06
+[BENCH] DS=FCQueue threads=4 iters=100000
+DS=FlatCombiningQueue threads=4 iterations_per_thread=100000 total_ops=400000 time_sec=0.0932188 ops_per_sec=4.29098e+06
+[BENCH] DS=FCQueue threads=8 iters=100000
+DS=FlatCombiningQueue threads=8 iterations_per_thread=100000 total_ops=800000 time_sec=0.205471 ops_per_sec=3.89349e+06
+
+[STEP] Benchmark tests completed.
+
+[STEP] Extra Credit: testing NoSpuriousCV via ./cv_test
+[TEST] Thread woke correctly.
+
+=== All tests completed successfully ===
+Log written to: logs/test_run_20251208_183133.log
